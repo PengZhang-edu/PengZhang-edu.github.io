@@ -39,7 +39,7 @@
 
   /* ---------- publications ---------- */
   var PUBS = window.PUBS || [];
-  var TYPE = { journal: ['Journal article', '期刊论文'], conference: ['Conference paper', '会议论文'], chapter: ['Book chapter', '著作章节'] };
+  var TYPE = { journal: ['Journal article', '期刊论文'], conference: ['Conference paper', '会议论文'], chapter: ['Book / chapter', '著作与章节'] };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function me(a) { return esc(a).replace(/Zhang, P\./g, '<b>Zhang, P.</b>'); }
   function link(p) { return p.doi ? 'https://doi.org/' + p.doi : (p.url || ''); }
@@ -86,18 +86,19 @@
   });
 
   /* home: selected list */
-  var HT = 'all', HY = 'all';
+  var HT = 'all', HY = 'all', HC = 'all';
   function renderSelected() {
     var el = document.getElementById('selected'); if (!el) return;
-    var filtered = HT !== 'all' || HY !== 'all';
+    var filtered = HT !== 'all' || HY !== 'all' || HC !== 'all';
     var list = PUBS.filter(function (p) {
       if (!filtered) return p.sel;
       if (HT !== 'all' && p.theme !== HT) return false;
       if (HY !== 'all' && String(p.year) !== HY) return false;
-      return p.sel || p.first;
+      if (HC !== 'all' && p.type !== HC) return false;
+      return true;
     });
     el.innerHTML = list.length ? list.map(item).join('') :
-      '<li class="empty">' + (root.lang === 'zh' ? '这一组合下没有代表性或第一作者论文。' : 'No selected or first-authored papers for this combination.') + '</li>';
+      '<li class="empty">' + (root.lang === 'zh' ? '这一组合下没有论文。' : 'No publications for this combination.') + '</li>';
     var fn = document.getElementById('fnote'); if (fn) fn.hidden = !filtered;
     document.querySelectorAll('.tfilter [data-th]').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-th') === HT);
@@ -105,14 +106,19 @@
     document.querySelectorAll('.tfilter [data-yr]').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-yr') === HY);
     });
+    document.querySelectorAll('.tfilter [data-ty]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-ty') === HC);
+    });
   }
   document.addEventListener('click', function (e) {
     var r = e.target.closest('.rep a[href^="#p-"]');
-    if (r && !document.querySelector(r.getAttribute('href'))) { HT = 'all'; HY = 'all'; renderSelected(); }
+    if (r && !document.querySelector(r.getAttribute('href'))) { HT = 'all'; HY = 'all'; HC = 'all'; renderSelected(); }
   });
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('.tfilter [data-th], .tfilter [data-yr]'); if (!b) return;
-    if (b.hasAttribute('data-th')) HT = b.getAttribute('data-th'); else HY = b.getAttribute('data-yr');
+    var b = e.target.closest('.tfilter [data-th], .tfilter [data-yr], .tfilter [data-ty]'); if (!b) return;
+    if (b.hasAttribute('data-th')) HT = b.getAttribute('data-th');
+    else if (b.hasAttribute('data-yr')) HY = b.getAttribute('data-yr');
+    else HC = b.getAttribute('data-ty');
     renderSelected();
   });
 

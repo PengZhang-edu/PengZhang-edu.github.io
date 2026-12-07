@@ -171,7 +171,13 @@
         <button type="button" data-yr="2020" aria-pressed="false">2020</button>
         <button type="button" data-yr="2018" aria-pressed="false">2018</button>
       </div>
-      <p class="fnote" id="fnote" hidden><span class="en">Showing selected and first-authored papers. See <a href="publications.html">all publications</a> for the full list.</span><span class="zh">显示代表性论文和第一作者论文，完整列表见<a href="publications.html">全部论文</a>。</span></p>
+      <div class="tfilter cfilter" role="group" aria-label="Filter by type">
+        <button type="button" data-ty="all" aria-pressed="true"><span class="en">All types</span><span class="zh">全部类型</span></button>
+        <button type="button" data-ty="journal" aria-pressed="false"><span class="en">Journal articles</span><span class="zh">期刊论文</span></button>
+        <button type="button" data-ty="conference" aria-pressed="false"><span class="en">Conference papers</span><span class="zh">会议论文</span></button>
+        <button type="button" data-ty="chapter" aria-pressed="false"><span class="en">Books &amp; chapters</span><span class="zh">著作与章节</span></button>
+      </div>
+      <p class="fnote" id="fnote" hidden><span class="en">Showing all matching publications. Search and browse the full list on the <a href="publications.html">publications page</a>.</span><span class="zh">显示所有符合条件的论文。完整列表与搜索见<a href="publications.html">论文页</a>。</span></p>
       <ol class="pubs" id="selected"></ol>
       <a class="more" href="publications.html"><span class="en">All publications →</span><span class="zh">查看全部论文 →</span></a>
     </section>
