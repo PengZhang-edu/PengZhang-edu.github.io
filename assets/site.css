@@ -55,8 +55,6 @@ html[lang="zh"] body { font-size: 16.5px; line-height: 1.8; }
 .links a:hover { color: var(--red); }
 .links .row { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 4px 22px; margin-top: 2px; }
 .links .row a { display: inline-flex; align-items: center; gap: 7px; }
-.links .row a span { border-bottom: 1px solid var(--line); }
-.links .row a:hover span { border-bottom-color: var(--red); }
 .links .ic { width: 15px; height: 15px; flex: none; color: var(--muted); transition: color .15s; }
 .links .row a:hover .ic { color: var(--red); }
 
